@@ -109,6 +109,12 @@ export const ContactSection: React.FC = () => {
     e.preventDefault();
     setSubmitting(true);
 
+    // Open WhatsApp with the booking details filled in. This must run directly in the
+    // submit handler, or browsers block it as a popup. If it is still blocked, the
+    // confirmation screen has a button that opens the same message.
+    const whatsAppWindow = window.open(getWhatsAppLink(formWhatsAppMsg), '_blank');
+    if (whatsAppWindow) whatsAppWindow.opener = null;
+
     // Fast feedback transition to Thank You confirmation state
     setTimeout(() => {
       setSubmitting(false);
@@ -298,7 +304,7 @@ ${formData.message ? `• Special Requirements: ${formData.message}` : ''}`;
                       Thank You, {formData.name || 'Valued Client'}!
                     </h4>
                     <p className="text-sm text-gray-600 max-w-md mx-auto">
-                      Your cleaning request for <strong>{formData.service}</strong> in <strong>{formData.location || 'Chennai'}</strong> has been received. We will contact you at <strong>{formData.phone}</strong> shortly.
+                      <strong>One last step:</strong> press send in WhatsApp so we receive your request for <strong>{formData.service}</strong> in <strong>{formData.location || 'Chennai'}</strong>. We will then contact you at <strong>{formData.phone}</strong>. If WhatsApp did not open, tap the button below.
                     </p>
                     {selectedAddonObjects.length > 0 && (
                       <p className="text-xs text-gray-700 bg-gray-50 p-2.5 rounded-xl border border-gray-200 max-w-md mx-auto">
@@ -558,7 +564,7 @@ ${formData.message ? `• Special Requirements: ${formData.message}` : ''}`;
                     ) : (
                       <>
                         <Send className="w-4 h-4 text-white" />
-                        <span>Submit Free Quote Request</span>
+                        <span>Send Free Quote Request on WhatsApp</span>
                       </>
                     )}
                   </button>
