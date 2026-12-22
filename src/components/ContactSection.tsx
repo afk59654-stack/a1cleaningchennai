@@ -67,14 +67,14 @@ export const ContactSection: React.FC = () => {
       try {
         if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
           (window as any).gtag('event', 'conversion', {
-            'send_to': 'AW-18432091103/6P60CL26wPYCEN_HjdVE',
+            'send_to': 'AW-18432091103/6P60CL26wPYcEN_HjdVE',
             'value': 1000,
             'currency': 'INR'
           });
           return true;
         } else if (typeof window !== 'undefined' && Array.isArray((window as any).dataLayer)) {
           (window as any).dataLayer.push('event', 'conversion', {
-            'send_to': 'AW-18432091103/6P60CL26wPYCEN_HjdVE',
+            'send_to': 'AW-18432091103/6P60CL26wPYcEN_HjdVE',
             'value': 1000,
             'currency': 'INR'
           });
